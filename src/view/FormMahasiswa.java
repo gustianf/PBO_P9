@@ -23,7 +23,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
      */
     public FormMahasiswa() {
     initComponents();
-    String[] kolom = {"No", "NIM", "Nama Mahasiswa", "Program Studi", "IPK"};
+    String[] kolom = {"No", "NIM", "Nama Mahasiswa", "Program Studi", "IPK", "Predikat"}; // #BARU: kolom Predikat
     tableModel = new DefaultTableModel(kolom, 0);
     tblMahasiswa.setModel(tableModel);
     tampilData();
@@ -36,7 +36,8 @@ public class FormMahasiswa extends javax.swing.JFrame {
 
     for (Mahasiswa m : daftarMahasiswa) {
         Object[] baris = {
-            no++, m.getNim(), m.getNama(), m.getProdi(), String.format("%.2f", m.getIpk())
+            no++, m.getNim(), m.getNama(), m.getProdi(), String.format("%.2f", m.getIpk()),
+            m.getPredikat() // #BARU: isi kolom Predikat
         };
         tableModel.addRow(baris);
         totalIpk += m.getIpk();
@@ -332,6 +333,15 @@ private void resetForm() {
                 "IPK Tidak Valid", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        // #cek NIM duplikat dengan for-each
+        for (Mahasiswa m : daftarMahasiswa) {
+            if (m.getNim().equals(nim)) {
+                JOptionPane.showMessageDialog(this, "NIM " + nim + " sudah terdaftar!",
+                    "Peringatan", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+
         daftarMahasiswa.add(new Mahasiswa(nim, nama, prodi, ipk));
         tampilData();
         resetForm();
